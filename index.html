@@ -1,0 +1,121 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#000000">
+<title>ANHRKA by MeerRaza</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600&family=Unbounded:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--g1:#fff1b8;--g2:#f5c542;--g3:#c8901a;--g4:#6b3f0a;--ink:#efe6d2;--mut:#a89a7c}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{background:#000;color:var(--ink);font:300 16px/1.7 Sora,system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:Unbounded,Sora,sans-serif;font-weight:500;line-height:1.15}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--g2);outline-offset:3px}
+.gold{background:linear-gradient(100deg,var(--g4),var(--g2) 28%,var(--g1) 50%,var(--g2) 72%,var(--g4));background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 8s linear infinite}
+@keyframes shine{to{background-position:-250% 0}}
+nav{position:fixed;inset:0 0 auto;z-index:5;display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;padding:12px 5%;background:#000d;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid #f5c54233}
+.logo{width:124px;height:26px;margin-right:auto;background:linear-gradient(100deg,var(--g3),var(--g1),var(--g3));-webkit-mask:url(logo.webp) left center/contain no-repeat;mask:url(logo.webp) left center/contain no-repeat}
+nav input{flex:1 1 170px;max-width:300px;padding:9px 16px;background:#000;border:1px solid #f5c54255;border-radius:30px;color:var(--ink);font:inherit;font-size:.88rem}
+nav input:focus{outline:0;border-color:var(--g2);box-shadow:0 0 0 3px #f5c54222}
+nav a:not(.logo){font-size:.85rem;color:var(--mut);transition:color .2s}
+nav a:not(.logo):hover{color:var(--g2)}
+.hero{position:relative;min-height:100vh;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:40px 70px;padding:130px 6% 80px;overflow:hidden;background:radial-gradient(ellipse 55% 55% at 68% 52%,#8a5a1240,transparent 70%),#000}
+.hero::before{content:"";position:absolute;left:-50%;right:-50%;bottom:-8%;height:55%;background:repeating-linear-gradient(90deg,#f5c54238 0 1px,transparent 1px 72px),repeating-linear-gradient(0deg,#f5c54238 0 1px,transparent 1px 72px);transform:perspective(520px) rotateX(64deg);-webkit-mask:linear-gradient(transparent,#000 75%);mask:linear-gradient(transparent,#000 75%)}
+.copy,.stage{position:relative;z-index:1}
+.copy{flex:1 1 320px;max-width:560px}
+.kick{color:var(--mut);letter-spacing:.1em;font-size:.9rem;margin-bottom:20px}
+.hero h1{font-size:clamp(2.3rem,6.4vw,4.6rem);margin-bottom:22px}
+.sub{color:var(--mut);max-width:420px;margin-bottom:32px}
+.btn{display:inline-block;border:0;cursor:pointer;padding:14px 28px;border-radius:5px;font:600 .95rem Sora,sans-serif;color:#000;background:linear-gradient(100deg,var(--g3),var(--g2) 40%,var(--g1) 55%,var(--g2) 70%,var(--g3));background-size:220%;box-shadow:0 0 30px #f5c54255;transition:transform .2s,background-position .5s}
+.btn:hover{transform:translateY(-2px);background-position:100% 0}
+.ghost{background:none;border:1px solid #f5c54277;color:var(--g2);box-shadow:none}
+.stage{flex:0 1 380px;width:min(380px,80vw);aspect-ratio:1;display:grid;place-items:center}
+.stage::before,.stage::after{content:"";position:absolute;border-radius:50%}
+.stage::before{inset:-9%;border:1px dashed #f5c54288;animation:spin 45s linear infinite}
+.stage::after{inset:5%;border:1px solid #f5c54266;background:radial-gradient(circle,#f5c54238,transparent 68%);box-shadow:0 0 90px #c8901a55,inset 0 0 40px #f5c54222}
+.stage img{position:relative;z-index:1;height:114%;max-width:none;object-fit:contain;animation:float 6s ease-in-out infinite;filter:drop-shadow(0 30px 30px #000a) drop-shadow(0 0 28px #f5c54244)}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes float{50%{transform:translateY(-14px)}}
+main,.story{max-width:1180px;margin:auto;padding:90px 5%}
+h2{font-size:clamp(1.6rem,4vw,2.5rem);margin-bottom:36px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:22px}
+.card{position:relative;cursor:pointer;border-radius:14px;overflow:hidden;border:1px solid transparent;background:linear-gradient(#0d0a05,#0d0a05) padding-box,linear-gradient(140deg,var(--g2),#3a2a0c 35%,#1a1204 60%,var(--g3)) border-box;transition:box-shadow .3s,transform .15s}
+.card::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(240px circle at var(--mx,50%) var(--my,0%),#f5c54230,transparent 60%);opacity:0;transition:opacity .3s}
+.card:hover,.card:focus-visible{box-shadow:0 0 0 1px #f5c54288,0 20px 55px #c8901a33}
+.card:hover::after{opacity:1}
+.plate{aspect-ratio:1;display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,#fff6dc,#e9d29a 78%)}
+.plate img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
+.info{padding:16px 18px 22px}
+.info h3{font-size:.95rem;margin-bottom:4px}
+.info p{color:var(--mut);font-size:.85rem;margin-bottom:6px}
+.price{font:600 1.15rem Unbounded,sans-serif;color:var(--g2)}
+s{color:#7d725c;font-size:.85rem;margin-left:8px}
+.off{position:absolute;z-index:1;top:12px;left:12px;padding:2px 10px;border-radius:3px;background:#000;color:var(--g2);border:1px solid var(--g2);font:600 .75rem Sora,sans-serif}
+.story{position:relative}
+.tl{position:relative;padding-left:36px;max-width:680px}
+.tl::before{content:"";position:absolute;left:5px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--g2),var(--g4),transparent)}
+.tl p{position:relative;margin-bottom:34px;font-size:1.05rem;color:#d9cfb8}
+.tl p::before{content:"";position:absolute;left:-36px;top:.55em;width:12px;height:12px;border-radius:50%;background:#000;border:2px solid var(--g2);box-shadow:0 0 14px var(--g2)}
+footer{text-align:center;padding:44px 5% 54px;border-top:1px solid #f5c54233;color:var(--mut);background:radial-gradient(ellipse at 50% 0,#8a5a1226,transparent 70%)}
+footer a{color:var(--g2)}
+#view{position:fixed;inset:0;z-index:9;background:radial-gradient(ellipse 60% 50% at 50% 28%,#8a5a1250,#000 72%);overflow:auto;animation:open .45s cubic-bezier(.2,.9,.3,1.1)}
+#view[hidden]{display:none}
+@keyframes open{from{opacity:0;transform:scale(.94)}}
+#view main{padding-top:80px}
+.detail{display:flex;flex-wrap:wrap;gap:36px;align-items:center;justify-content:center;margin:30px 0 70px}
+.detail>div{flex:1 1 280px;max-width:480px}
+.detail h2{margin-bottom:8px}
+.circle{aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 50% 40%,#fff6dc,#e9d29a 78%);display:grid;place-items:center;box-shadow:0 0 0 8px #000,0 0 0 9px var(--g2),0 0 70px #c8901a66}
+.circle img{width:78%;height:78%;object-fit:contain;mix-blend-mode:multiply}
+.qty{margin:20px 0;display:flex;gap:16px;align-items:center}
+.qty button{width:42px;height:42px;border:1px solid var(--g2);background:#000;color:var(--g2);border-radius:5px;font-size:1.3rem;cursor:pointer}
+.pay{max-width:780px;margin:0 auto;padding:10px 5% 90px;text-align:center}
+.pay h2{margin-bottom:28px}
+.paybox{display:flex;flex-wrap:wrap;gap:32px;align-items:center;justify-content:center;padding:30px;border-radius:14px;border:1px solid transparent;background:linear-gradient(#0d0a05,#0d0a05) padding-box,linear-gradient(140deg,var(--g2),#3a2a0c 40%,var(--g3)) border-box}
+.paybox img{width:190px;height:190px;border-radius:10px;background:#fff8e1}
+.paybox .sub{margin:16px auto 0;font-size:.85rem}
+.num{font:600 1.5rem Unbounded,sans-serif;margin-bottom:14px}
+footer .num{display:inline-block;margin:10px 0 0}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto}}
+</style></head><body>
+<nav><a class="logo" href="#top" role="img" aria-label="ANHRKA"></a><input id="search" type="search" placeholder="Search hair oil" aria-label="Search hair oil"><a href="#top">Home</a><a href="#products">Products</a><a href="#story">Our Story</a></nav>
+<div class="hero" id="top"><div class="copy"><p class="kick">ANHRKA by <b class="gold">MeerRaza</b></p><h1 class="gold">Glowing hair starts here</h1><p class="sub">Vitaluxe Herbal Oil, 225ml.</p><a class="btn wa" data-msg="Assalam o Alaikum! I want to order ANHRKA hair oil.">Order on WhatsApp</a></div>
+<div class="stage"><img src="vitaluxe.webp" alt="Vitaluxe Herbal Oil"></div></div>
+<main id="products"><h2 class="gold">Just for you</h2><div class="grid" id="list">Loading…</div></main>
+<section class="story" id="story"><h2>The story of <span class="gold">MeerRaza</span></h2><div class="tl">
+<p><b class="gold">MeerRaza</b> was a boy from a middle-class family. His pocket was small, but his dream was big: to build a brand people could trust.</p>
+<p>The road was not easy, but he started with small steps and never gave up. Good people joined him along the way, and together they built <b class="gold">ANHRKA</b>.</p>
+<p>Today, <b class="gold">MeerRaza</b> is a half owner of ANHRKA, and the other half belongs to the ANHRKA members. It is more than a brand. It is a dream we built together.</p></div></section>
+<section class="pay" id="pay" hidden><h2 class="gold">Payment</h2><div class="paybox"><img id="qr" alt="Payment QR"><div><p>JazzCash <span id="jname"></span></p><p class="num gold" id="jnum"></p><button class="btn ghost" id="copy">Copy number</button><p class="sub">After paying, please send the screenshot on WhatsApp.</p></div></div></section>
+<footer><p>ANHRKA by <b class="gold">MeerRaza</b></p><a class="wa num gold" id="wnum"></a></footer>
+<div id="view" hidden></div>
+<script src="products.js"></script>
+<script type="module">
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const rs=n=>"Rs. "+Number(n).toLocaleString("en-US");
+const S=window.SHOP||{products:[]},J=/^03\d{9}$/.test(S.jazz||"")?S.jazz:"";
+const wa=t=>"https://wa.me/"+S.whatsapp+"?text="+encodeURIComponent(t);
+document.querySelectorAll(".wa").forEach(a=>a.href=wa(a.dataset.msg||"Hello ANHRKA, I have a question."));
+let items=[];
+const price=p=>`<span class="price">${rs(p.price)}</span>${+p.oldPrice>+p.price?`<s>${rs(p.oldPrice)}</s>`:""}`;
+const card=(p,i)=>`<article class="card" tabindex="0" data-i="${i}">${+p.oldPrice>+p.price?`<span class="off">-${Math.round(100-p.price/p.oldPrice*100)}%</span>`:""}<div class="plate"><img src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy"></div><div class="info"><h3>${esc(p.name)}</h3><p>${esc(p.size)}</p>${price(p)}</div></article>`;
+const draw=()=>{const q=$("search").value.toLowerCase();$("list").innerHTML=items.map((p,i)=>(p.name+" "+(p.desc||"")).toLowerCase().includes(q)?card(p,i):"").join("")||"No products to show yet."};
+const open=i=>{const p=items[i];let n=1;
+$("view").innerHTML=`<main><button class="btn ghost" id="back">← Back</button><div class="detail"><div class="circle"><img src="${esc(p.image)}" alt="${esc(p.name)}"></div><div><h2 class="gold">${esc(p.name)}</h2><p>${esc(p.size)}</p>${price(p)}<p>${esc(p.desc)}</p><div class="qty"><button data-q="-1" aria-label="Less">−</button><b id="n">1</b><button data-q="1" aria-label="More">+</button></div><a class="btn" id="order">Order on WhatsApp</a></div></div><h2>You may also like</h2><div class="grid">${items.map((x,j)=>j===i?"":card(x,j)).join("")}</div></main>`;
+const set=()=>{$("n").textContent=n;$("order").href=wa(`Assalam o Alaikum! I want to order:\n${n} x ${p.name} (${p.size})\nTotal: ${rs(n*p.price)}\nPicture: ${new URL(p.image,location.href).href}`+(J?`\nI will pay on JazzCash ${J}`:""))};set();
+$("view").querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>{n=Math.max(1,n+ +b.dataset.q);set()});
+$("back").onclick=close;$("view").hidden=false;$("view").scrollTop=0;document.body.style.overflow="hidden";
+$("view").style.animation="none";$("view").offsetHeight;$("view").style.animation=""};
+const close=()=>{$("view").hidden=true;document.body.style.overflow=""};
+addEventListener("click",e=>{const c=e.target.closest(".card");if(c)open(+c.dataset.i)});
+addEventListener("keydown",e=>{if(e.key==="Escape")close();if(e.key==="Enter"&&e.target.matches(".card"))open(+e.target.dataset.i)});
+addEventListener("pointermove",e=>{const c=e.target.closest(".card");if(!c||e.pointerType!=="mouse")return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.setProperty("--mx",(x+.5)*100+"%");c.style.setProperty("--my",(y+.5)*100+"%");c.style.transform=`perspective(800px) rotateY(${x*7}deg) rotateX(${-y*7}deg) scale(1.02)`});
+addEventListener("pointerout",e=>{const c=e.target.closest(".card");if(c&&!c.contains(e.relatedTarget))c.style.transform=""});
+$("search").oninput=draw;
+const show=list=>{items=list;draw()};
+const fail=()=>$("list").textContent="Products could not load. Please message us on WhatsApp.";
+show(S.products);
+$("wnum").textContent="WhatsApp "+"0"+String(S.whatsapp).slice(2,5)+" "+String(S.whatsapp).slice(5);
+if(J){$("pay").hidden=false;$("jnum").textContent=J.replace(/(\d{4})(\d{7})/,"$1 $2");$("jname").textContent=S.jazzName?"("+S.jazzName+")":"";$("qr").src=S.payQR||"https://api.qrserver.com/v1/create-qr-code/?size=380x380&margin=2&bgcolor=FFF8E1&data="+J;$("copy").onclick=()=>navigator.clipboard.writeText(J).then(()=>$("copy").textContent="Copied")}
+</script></body></html>

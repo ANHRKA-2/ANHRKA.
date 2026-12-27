@@ -1,0 +1,84 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>ANHRKA Manager</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#000;color:#efe6d2;font:15px/1.6 system-ui,sans-serif;padding:18px 18px 90px;max-width:640px;margin:auto}
+h1{font-size:1.5rem;color:#f5c542;margin:6px 0}h2{font-size:1.1rem;color:#f5c542;margin:28px 0 8px}
+label{display:block;margin:10px 0 4px;font-size:.8rem;color:#a89a7c}
+input,textarea{width:100%;padding:11px 12px;background:#0d0a05;border:1px solid #f5c54255;border-radius:8px;color:#efe6d2;font:inherit}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+button{padding:12px 20px;border:0;border-radius:8px;background:linear-gradient(100deg,#c8901a,#f5c542,#c8901a);color:#000;font:700 .95rem system-ui;cursor:pointer}
+button.s{padding:7px 12px;background:none;border:1px solid #f5c54277;color:#f5c542;font-size:.8rem}
+.row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #f5c54222}
+.row img{width:46px;height:46px;object-fit:contain;background:#fff;border-radius:6px}.row div{flex:1}
+.warn{color:#ff9a7a;font-size:.82rem;margin-top:6px}
+#msg{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);max-width:92%;padding:12px 18px;border-radius:30px;background:#f5c542;color:#000;font-weight:600;display:none;text-align:center}
+@media(max-width:480px){.g{grid-template-columns:1fr}}
+</style></head><body>
+<h1>ANHRKA Manager</h1>
+<h2 id="ft">Add product</h2>
+<form id="pf"><div class="g"><div><label>Name</label><input name="name" required></div><div><label>Size (e.g. 200ml)</label><input name="size"></div><div><label>Price</label><input name="price" type="number" min="0" required></div><div><label>Old price (optional)</label><input name="oldPrice" type="number" min="0"></div></div>
+<label>Description</label><textarea name="desc" rows="3"></textarea>
+<label>Photo</label><input type="file" id="file" accept="image/*"><img id="pv" hidden alt="" style="width:90px;margin-top:8px;border-radius:8px;background:#fff">
+<br><br><button>Save product</button> <button type="button" class="s" id="cancel" hidden>Cancel</button></form>
+<h2>Products</h2><div id="list"></div>
+<h2>Settings</h2>
+<label>WhatsApp number (923001234567)</label><input id="s_wa" inputmode="numeric">
+<label>JazzCash number (03XXXXXXXXX)</label><input id="s_jazz" inputmode="numeric">
+<label>JazzCash account name (optional)</label><input id="s_jazzName">
+<label>Official JazzCash QR photo (optional, replaces the auto QR)</label><input type="file" id="qrf" accept="image/*">
+<p class="warn" id="warn"></p>
+<h2>Publish</h2>
+<label>GitHub repo (username/repo-name)</label><input id="repo" placeholder="username/anhrka-website" autocapitalize="off">
+<label>GitHub token (saved only in this phone's browser)</label><input id="tok" type="password" autocomplete="off">
+<br><br><button id="pub">Publish</button>
+<div id="msg"></div>
+<script src="products.js"></script>
+<script>
+(()=>{if(!window.SHOP){document.body.innerHTML='<p style="padding:20px;color:#f5c542;font:1.05rem/1.6 system-ui">products.js nahi mila. Manager ko phone ki downloaded file se nahi, apni website ke link se kholein: website-link/manager.html (jab saari files upload ho chuki hon).</p>';return}
+const $=s=>document.querySelector(s),esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const base=JSON.stringify(window.SHOP);let shop=JSON.parse(base),edit=null,img="";
+try{const d=JSON.parse(localStorage.am_draft);if(d.base===base)shop=d.shop}catch(e){}
+const say=t=>{const m=$("#msg");m.textContent=t;m.style.display="block";clearTimeout(say.h);say.h=setTimeout(()=>m.style.display="none",4500)};
+const save=()=>{try{localStorage.am_draft=JSON.stringify({base,shop})}catch(e){say("Draft save nahi hua, photo bohat bari hai")}};
+const pack=(f,max)=>new Promise(ok=>{const r=new FileReader();r.onload=()=>{const i=new Image();i.onload=()=>{const k=Math.min(1,max/Math.max(i.width,i.height)),c=document.createElement("canvas");c.width=i.width*k;c.height=i.height*k;const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(i,0,0,c.width,c.height);ok(c.toDataURL("image/jpeg",.82))};i.src=r.result};r.readAsDataURL(f)});
+const byId=id=>shop.products.find(p=>p.id===id);
+const draw=()=>{$("#list").innerHTML=shop.products.map(p=>`<div class="row"><img src="${esc(p.image)}" alt=""><div><b>${esc(p.name)}</b><br><small>${esc(p.size)} - Rs. ${+p.price}</small></div><button class="s" data-e="${p.id}">Edit</button><button class="s" data-d="${p.id}">Delete</button></div>`).join("")||"Abhi koi product nahi."};
+const chk=()=>{const w=[];if(shop.jazz&&!/^03\d{9}$/.test(shop.jazz))w.push("JazzCash number 11 digit ka hona chahiye (03XXXXXXXXX), warna payment box website par nahi dikhega.");if(!/^92\d{10}$/.test(shop.whatsapp||""))w.push("WhatsApp number 92 se shuru ho aur 12 digit ka ho (923001234567).");$("#warn").innerHTML=w.map(esc).join("<br>")};
+const reset=()=>{edit=null;img="";$("#pf").reset();$("#pv").hidden=true;$("#cancel").hidden=true;$("#ft").textContent="Add product"};
+$("#file").onchange=async e=>{if(e.target.files[0]){img=await pack(e.target.files[0],900);$("#pv").src=img;$("#pv").hidden=false}};
+$("#qrf").onchange=async e=>{if(e.target.files[0]){shop.payQR=await pack(e.target.files[0],700);save();say("QR photo lag gayi, ab Publish dabayein")}};
+$("#cancel").onclick=reset;
+$("#pf").onsubmit=e=>{e.preventDefault();const f=e.target,v=k=>f.elements[k].value.trim(),o=edit&&byId(edit);
+ const p={name:v("name"),size:v("size"),price:+v("price")||0,oldPrice:+v("oldPrice")||0,desc:v("desc"),image:img||(o?o.image:"")};
+ if(!p.image)return say("Pehle photo chunein");
+ if(o)Object.assign(o,p);else{p.id=Math.max(0,...shop.products.map(x=>x.id))+1;shop.products.push(p)}
+ reset();save();draw();say("Save ho gaya. Ab Publish dabayein")};
+$("#list").onclick=e=>{const d=e.target.dataset;
+ if(d.e){const p=byId(+d.e),f=$("#pf");edit=p.id;img="";["name","size","price","oldPrice","desc"].forEach(k=>f.elements[k].value=p[k]||"");$("#pv").src=p.image;$("#pv").hidden=false;$("#cancel").hidden=false;$("#ft").textContent="Edit product";f.scrollIntoView({behavior:"smooth"})}
+ if(d.d&&confirm("Delete this product?")){shop.products=shop.products.filter(p=>p.id!==+d.d);save();draw()}};
+["wa:whatsapp","jazz:jazz","jazzName:jazzName"].forEach(s=>{const [i,k]=s.split(":"),el=$("#s_"+(i==="wa"?"wa":i));el.value=shop[k]||"";el.oninput=e=>{shop[k]=k==="jazzName"?e.target.value:e.target.value.replace(/\D/g,"");save();chk()}});
+try{$("#repo").value=localStorage.am_repo||"";$("#tok").value=localStorage.am_tok||""}catch(e){}
+$("#repo").oninput=e=>{try{localStorage.am_repo=e.target.value.trim()}catch(x){}};
+$("#tok").oninput=e=>{try{localStorage.am_tok=e.target.value.trim()}catch(x){}};
+$("#pub").onclick=async()=>{
+ const repo=$("#repo").value.trim(),tok=$("#tok").value.trim(),b=$("#pub");
+ if(!/^[\w.-]+\/[\w.-]+$/.test(repo))return say("GitHub repo likhein: username/repo-name");
+ if(!tok)return say("GitHub token paste karein");
+ const H={Authorization:"Bearer "+tok,Accept:"application/vnd.github+json"},U=p=>"https://api.github.com/repos/"+repo+"/contents/"+p;
+ const put=async(path,b64,msg)=>{const g=await fetch(U(path)+"?ref=main",{headers:H,cache:"no-store"});
+  if(g.status===401||g.status===403||(g.status===404&&path==="products.js"))throw "Token ya repo ka naam check karein ("+g.status+")";
+  const sha=g.ok?(await g.json()).sha:undefined;
+  const r=await fetch(U(path),{method:"PUT",headers:H,body:JSON.stringify({message:msg,content:b64,branch:"main",sha})});
+  if(!r.ok)throw "Publish nahi hua ("+r.status+")"};
+ const up=async(d,n)=>{const p="images/"+n+"-"+Date.now()+".jpg";await put(p,d.split(",")[1],"Add image");return p};
+ b.disabled=true;b.textContent="Publishing...";
+ try{
+  for(const p of shop.products)if(/^data:/.test(p.image))p.image=await up(p.image,"p"+p.id);
+  if(/^data:/.test(shop.payQR||""))shop.payQR=await up(shop.payQR,"payqr");
+  await put("products.js",btoa(unescape(encodeURIComponent("window.SHOP = "+JSON.stringify(shop,null,1)+";\n"))),"Update products");
+  save();draw();say("Publish ho gaya. 1-2 minute baad website refresh karein");
+ }catch(e){say(typeof e==="string"?e:"Internet ya token check karein")}
+ b.disabled=false;b.textContent="Publish"};
+draw();chk();
+})();
+</script></body></html>
